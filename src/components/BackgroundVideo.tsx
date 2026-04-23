@@ -2,25 +2,27 @@
 
 export default function BackgroundVideo() {
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-black border-b border-[var(--grid-line)]">
-      {/* THE VIDEO ENGINE: Scaled 1.5x to hide YouTube branding */}
-      <div className="absolute inset-0 scale-[1.5] pointer-events-none">
-        <iframe
-          src="https://www.youtube.com/embed/1nNz_58fEb4?autoplay=1&mute=1&loop=1&playlist=1nNz_58fEb4&controls=0&modestbranding=1&rel=0&iv_load_policy=3"
-          className="w-full h-full border-none"
-          allow="autoplay; encrypted-media"
+    <section 
+      /* Height is now 70% of the dynamic viewport */
+      className="relative w-full h-[70dvh] overflow-hidden bg-black border-b border-[var(--grid-line)]"
+      style={{ clipPath: "inset(0 0 0 0)" }}
+    >
+      <div className="fixed top-0 left-0 w-full h-[70dvh] z-0 pointer-events-none">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
+        
+        {/* We fade to the background color at the bottom to blend with the Hero */}
+        <div 
+          className="absolute inset-0 z-10" 
+          style={{ background: 'linear-gradient(to bottom, transparent 30%, var(--bg-primary) 100%)' }} 
         />
-      </div>
-
-      {/* OVERLAY: Adds depth and ensures the Titanium text remains readable */}
-      <div 
-        className="absolute inset-0 z-10" 
-        style={{ background: 'linear-gradient(to bottom, transparent 60%, var(--bg-primary) 100%)' }} 
-      />
-      
-      {/* OPTIONAL: Muted scroll indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 opacity-30">
-        <div className="w-[1px] h-24 bg-[var(--text-primary)] animate-pulse" />
       </div>
     </section>
   )
